@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Enlaza Grupo Energía Bogotá SAS ESP — Reporte SUI</title>
+<style>
+  :root {
+    --primary:    #0a2e52;
+    --accent:     #1565c0;
+    --accent2:    #00897b;
+    --light-bg:   #f4f7fb;
+    --card-bg:    #ffffff;
+    --border:     #dce3ed;
+    --text:       #1a2636;
+    --muted:      #6b7a91;
+    --tag-blue:   #e3eeff;
+    --tag-green:  #e0f5ef;
+    --tag-orange: #fff3e0;
+    --tag-red:    #fdecea;
+    --tag-purple: #f3e5f5;
+    --source-bg:  #f0f4ff;
+    --source-border: #b3c6f0;
+    --shadow:     0 2px 12px rgba(10,46,82,.10);
+    --radius:     10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--light-bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0a2e52 0%, #1565c0 60%, #00897b 100%);
+    color: #fff;
+    padding: 36px 48px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .header-inner { position: relative; max-width: 1200px; margin: 0 auto; }
+  .header-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+    border-radius: 20px; padding: 4px 14px; font-size: 11px;
+    letter-spacing: .6px; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .header h1 { font-size: 26px; font-weight: 700; letter-spacing: -.3px; }
+  .header h2 { font-size: 14px; font-weight: 400; opacity: .85; margin-top: 4px; }
+  .header-meta {
+    display: flex; flex-wrap: wrap; gap: 24px; margin-top: 20px;
+    font-size: 12px; opacity: .8;
+  }
+  .header-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* ── MAIN LAYOUT ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 32px; }
+  .section-title {
+    font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--accent); border-left: 3px solid var(--accent);
+    padding-left: 10px; margin-bottom: 14px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 13px; font-weight: 700; color: var(--primary);
+    margin-bottom: 14px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── KPI GRID ── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .kpi-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 18px 20px; position: relative; overflow: hidden;
+  }
+  .kpi-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .kpi-value { font-size: 22px; font-weight: 700; color: var(--primary); margin: 4px 0 2px; }
+  .kpi-sub  { font-size: 11px; color: var(--muted); }
+  .kpi-src  { font-size: 10px; color: var(--accent2); margin-top: 6px; }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    background: var(--primary); color: #fff; padding: 10px 14px;
+    text-align: left; font-weight: 600; white-space: nowrap; font-size: 12px;
+  }
+  tbody tr:nth-child(even) { background: #f8fafd; }
+  tbody tr:hover { background: #eef3fb; }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  td:first-child { font-weight: 500; }
+
+  /* ── SOURCE TAG ── */
+  .src-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--source-bg); border: 1px solid var(--source-border);
+    border-radius: 20px; padding: 2px 10px; font-size: 10px; color: var(--accent);
+    text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: background .2s;
+  }
+  .src-tag:hover { background: #dce8ff; }
+
+  /* ── STATUS BADGES ── */
+  .badge {
+    display: inline-block; border-radius: 20px; padding: 2px 10px;
+    font-size: 11px; font-weight: 600; white-space: nowrap;
+  }
+  .badge-green  { background: var(--tag-green);  color: #00695c; }
+  .badge-blue   { background: var(--tag-blue);   color: #1565c0; }
+  .badge-orange { background: var(--tag-orange); color: #e65100; }
+  .badge-red    { background: var(--tag-red);    color: #c62828; }
+  .badge-purple { background: var(--tag-purple); color: #6a1b9a; }
+  .badge-gray   { background: #f0f0f0;           color: #555; }
+
+  /* ── FILTERS ── */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin-bottom: 14px; padding: 14px 16px;
+    background: #fff; border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .filter-bar label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .filter-select {
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 10px; font-size: 12px; color: var(--text);
+    background: #fff; cursor: pointer; outline: none;
+  }
+  .filter-select:focus { border-color: var(--accent); }
+  .filter-reset {
+    margin-left: auto; padding: 5px 14px; border: 1px solid var(--accent);
+    border-radius: 6px; color: var(--accent); background: #fff;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all .2s;
+  }
+  .filter-reset:hover { background: var(--accent); color: #fff; }
+  .filter-count { font-size: 11px; color: var(--muted); }
+
+  /* ── ALERT / LIMITATION ── */
+  .alert {
+    background: #fff8e1; border: 1px solid #ffe082; border-radius: var(--radius);
+    padding: 14px 18px; font-size: 12px; color: #6d4c00;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── SOURCE LEGEND ── */
+  .source-list { display: flex; flex-direction: column; gap: 6px; }
+  .source-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 12px; padding: 8px 12px;
+    background: var(--source-bg); border: 1px solid var(--source-border);
+    border-radius: 8px;
+  }
+  .source-num {
+    background: var(--accent); color: #fff; border-radius: 50%;
+    width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; flex-shrink: 0;
+  }
+  .source-item a { color: var(--accent); word-break: break-all; }
+
+  /* ── TWO-COLUMN LAYOUT ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center; font-size: 11px; color: var(--muted);
+    padding: 24px; border-top: 1px solid var(--border); margin-top: 16px;
+  }
+
+  /* ── HIDDEN ── */
+  .row-hidden { display: none; }
+
+  /* ── TABS ── */
+  .tab-bar { display: flex; gap: 2px; margin-bottom: 0; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 18px; border: 1px solid var(--border); border-bottom: none;
+    border-radius: 8px 8px 0 0; background: #e8edf3; color: var(--muted);
+    font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s;
+  }
+  .tab-btn.active { background: var(--card-bg); color: var(--primary); border-color: var(--border); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .tab-wrap { background: var(--card-bg); border: 1px solid var(--border); border-radius: 0 var(--radius) var(--radius) var(--radius); box-shadow: var(--shadow); padding: 20px 24px; }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 18px 24px; margin-bottom: 28px;
+  }
+  .toc-title { font-weight: 700; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 4px; }
+  .toc a {
+    display: block; padding: 4px 8px; color: var(--accent);
+    font-size: 12px; border-radius: 5px; text-decoration: none;
+    transition: background .15s;
+  }
+  .toc a:hover { background: var(--tag-blue); }
+
+  /* ── SEARCH ── */
+  .search-box {
+    width: 100%; border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 14px; font-size: 13px; outline: none;
+    transition: border-color .2s;
+  }
+  .search-box:focus { border-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════ -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">⚡ Sistema Único de Información — SUI</div>
+    <h1>ENLAZA GRUPO ENERGÍA BOGOTÁ SAS ESP</h1>
+    <h2>Reporte de Información Pública — Operador de Transmisión de Energía Eléctrica</h2>
+    <div class="header-meta">
+      <span>📅 Elaborado: 4 de mayo de 2026</span>
+      <span>🏛 Vigilado por: Superintendencia de Servicios Públicos Domiciliarios</span>
+      <span>📋 NIT: 901648202-1</span>
+      <span>⚠️ Solo datos verificados — sin estimaciones</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ CONTAINER ══════════════════ -->
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">📑 Contenido del reporte</div>
+    <div class="toc-grid">
+      <a href="#s1">1. Identificación</a>
+      <a href="#s2">2. Estructura corporativa</a>
+      <a href="#s3">3. KPIs operativos</a>
+      <a href="#s4">4. Infraestructura</a>
+      <a href="#s5">5. Portafolio de proyectos</a>
+      <a href="#s6">6. Desempeño financiero</a>
+      <a href="#s7">7. Posicionamiento de mercado</a>
+      <a href="#s8">8. Sostenibilidad y RSE</a>
+      <a href="#s9">9. Marco regulatorio</a>
+      <a href="#s10">10. Limitaciones</a>
+      <a href="#s11">11. Fuentes</a>
+    </div>
+  </div>
+
+  <!-- ═══ 1. IDENTIFICACIÓN ═══ -->
+  <div class="section" id="s1">
+    <div class="section-title">1. Identificación de la empresa</div>
+    <div class="card">
+      <div class="card-title">Datos de registro mercantil y contacto</div>
+      <div class="two-col">
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Campo</th><th>Dato</th><th>Fuente</th></tr></thead>
+              <tbody>
+                <tr><td>Razón Social</td><td>ENLAZA GRUPO ENERGÍA BOGOTÁ SAS ESP</td><td><a class="src-tag" href="https://edirectorio.net/empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 Edirectorio</a></td></tr>
+                <tr><td>NIT</td><td>901648202-1</td><td><a class="src-tag" href="https://edirectorio.net/empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 Edirectorio</a></td></tr>
+                <tr><td>Matrícula Mercantil</td><td>40003600889</td><td><a class="src-tag" href="https://edirectorio.net/empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 Edirectorio</a></td></tr>
+                <tr><td>Cámara de Comercio</td><td>Bogotá</td><td><a class="src-tag" href="https://edirectorio.net/empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 Edirectorio</a></td></tr>
+                <tr><td>Forma Jurídica</td><td>Sociedad por Acciones Simplificada (SAS)</td><td><a class="src-tag" href="https://www.datacreditoempresas.com.co/directorio/enlaza-grupo-energa-bogota-sas-esp.html" target="_blank">🔗 DataCrédito</a></td></tr>
+                <tr><td>Naturaleza</td><td>Empresa de Servicios Públicos (ESP)</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+                <tr><td>CIIU</td><td>3512 — Transmisión de energía eléctrica</td><td><a class="src-tag" href="https://www.datacreditoempresas.com.co/directorio/enlaza-grupo-energa-bogota-sas-esp.html" target="_blank">🔗 DataCrédito</a></td></tr>
+                <tr><td>Estado</td><td><span class="badge badge-green">✔ Activa</span></td><td><a class="src-tag" href="https://edirectorio.net/empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 Edirectorio</a></td></tr>
+                <tr><td>Última renovación</td><td>2024</td><td><a class="src-tag" href="https://edirectorio.net/empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 Edirectorio</a></td></tr>
+                <tr><td>Fecha de fundación</td><td>26 de octubre de 2022</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/geb-creo-enlaza-su-nueva-filial-para-manejar-la-transmision-de-energia-electrica" target="_blank">🔗 GEB Comunicado</a></td></tr>
+                <tr><td>Tamaño</td><td>Grande</td><td><a class="src-tag" href="https://edirectorio.net/empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 Edirectorio</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Campo</th><th>Dato</th><th>Fuente</th></tr></thead>
+              <tbody>
+                <tr><td>Dirección</td><td>Carrera 9 No. 73-44, Piso 9, Bogotá D.C.</td><td><a class="src-tag" href="https://edirectorio.net/empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 Edirectorio</a></td></tr>
+                <tr><td>PBX</td><td>(601) 326-8000</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+                <tr><td>Notif. Judiciales</td><td>notificacionesjudiciales@enlaza.red</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+                <tr><td>Sitio web</td><td><a href="https://www.enlaza.red" target="_blank" style="color:var(--accent)">www.enlaza.red</a></td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+                <tr><td>Patrimonio registrado</td><td>$3.944.301.055 COP</td><td><a class="src-tag" href="https://www.informacolombia.com/directorio-empresas/informacion-empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 InformaColombia</a></td></tr>
+                <tr><td>Ingresos 2024</td><td>&gt; $100.000.000.000 COP</td><td><a class="src-tag" href="https://www.informacolombia.com/directorio-empresas/informacion-empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 InformaColombia</a></td></tr>
+                <tr><td>Gerente General</td><td>Fredy Zuleta Dávila</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/geb-creo-enlaza-su-nueva-filial-para-manejar-la-transmision-de-energia-electrica" target="_blank">🔗 GEB Comunicado</a></td></tr>
+                <tr><td>Director de Operaciones</td><td>Miguel Mejía</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2024/enlaza-avanza-en-el-mantenimiento-de-la-infraestructura-de-transmision-de-energia-electrica-para-prevenir-riesgos" target="_blank">🔗 GEB 2024</a></td></tr>
+                <tr><td>Empleados directos</td><td>374 (2024)</td><td><a class="src-tag" href="https://www.emis.com/php/company-profile/CO/Enlaza_Grupo_Energia_Bogota_Sas_Esp_es_14174916.html" target="_blank">🔗 EMIS</a></td></tr>
+                <tr><td>Empleados LinkedIn</td><td>201–500 (aprox. 157 registrados)</td><td><a class="src-tag" href="https://co.linkedin.com/company/enlaza-geb" target="_blank">🔗 LinkedIn</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 2. ESTRUCTURA CORPORATIVA ═══ -->
+  <div class="section" id="s2">
+    <div class="section-title">2. Estructura corporativa</div>
+    <div class="card">
+      <div class="card-title">Grupo Energía Bogotá — Posición de Enlaza en el grupo</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspecto</th><th>Detalle</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td>Empresa matriz</td><td>Grupo Energía Bogotá S.A. ESP (GEB)</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com" target="_blank">🔗 GEB Oficial</a></td></tr>
+            <tr><td>Participación accionaria</td><td>100% GEB</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/geb-creo-enlaza-su-nueva-filial-para-manejar-la-transmision-de-energia-electrica" target="_blank">🔗 GEB Comunicado</a></td></tr>
+            <tr><td>Posición en el grupo</td><td>Filial No. 11</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/geb-creo-enlaza-su-nueva-filial-para-manejar-la-transmision-de-energia-electrica" target="_blank">🔗 GEB Comunicado</a></td></tr>
+            <tr><td>Cotiza en bolsa</td><td>Indirectamente — GEB cotiza en BVC (ticker: GEB)</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+            <tr><td>Empleados GEB (total grupo)</td><td>Más de 2.500 en 4 países</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com" target="_blank">🔗 GEB Oficial</a></td></tr>
+            <tr><td>Rol de Enlaza en el grupo</td><td>Único operador de transmisión eléctrica del grupo; administra, opera y mantiene activos STN</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/geb-creo-enlaza-su-nueva-filial-para-manejar-la-transmision-de-energia-electrica" target="_blank">🔗 GEB Comunicado</a></td></tr>
+            <tr><td>Activos iniciales transferidos</td><td>1.891 km de redes + 32 subestaciones + presencia en 180 municipios</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/geb-creo-enlaza-su-nueva-filial-para-manejar-la-transmision-de-energia-electrica" target="_blank">🔗 GEB Comunicado</a></td></tr>
+            <tr><td>Miembro de</td><td>SAM (Sustainability Accountability Management)</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 3. KPIs ═══ -->
+  <div class="section" id="s3">
+    <div class="section-title">3. Indicadores clave de desempeño operativo</div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Líneas en operación</div>
+        <div class="kpi-value">2.592<span style="font-size:14px;font-weight:400"> km</span></div>
+        <div class="kpi-sub">Red de transmisión STN activa</div>
+        <div class="kpi-src"><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Líneas en construcción</div>
+        <div class="kpi-value">1.661<span style="font-size:14px;font-weight:400"> km</span></div>
+        <div class="kpi-sub">Proyectos UPME activos</div>
+        <div class="kpi-src"><a class="src-tag" href="https://www.pulzo.com/economia/enlaza-se-adjudica-el-proyecto-upme-04-2024-compensadores-sincronos-para-red-electrica-en-colombia-PP5134442A" target="_blank">🔗 Pulzo</a></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Red total proyectada</div>
+        <div class="kpi-value">4.253<span style="font-size:14px;font-weight:400"> km</span></div>
+        <div class="kpi-sub">Operación + construcción</div>
+        <div class="kpi-src"><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Subestaciones operativas</div>
+        <div class="kpi-value">17</div>
+        <div class="kpi-sub">Activos propios en operación</div>
+        <div class="kpi-src"><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Municipios (activo)</div>
+        <div class="kpi-value">68</div>
+        <div class="kpi-sub">Cobertura directa actual</div>
+        <div class="kpi-src"><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Municipios (proyectado)</div>
+        <div class="kpi-value">181</div>
+        <div class="kpi-sub">Al completar todos los proyectos</div>
+        <div class="kpi-src"><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Participación STN</div>
+        <div class="kpi-value">21<span style="font-size:14px;font-weight:400">%</span></div>
+        <div class="kpi-sub">Del ingreso total del STN</div>
+        <div class="kpi-src"><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/enlaza-filial-de-transmision-del-geb-cumple-su-primer-ano-de-actividades-con-el-21-del-mercado-nacional" target="_blank">🔗 GEB Comunicado</a></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Empleados directos</div>
+        <div class="kpi-value">374</div>
+        <div class="kpi-sub">Año 2024</div>
+        <div class="kpi-src"><a class="src-tag" href="https://www.emis.com/php/company-profile/CO/Enlaza_Grupo_Energia_Bogota_Sas_Esp_es_14174916.html" target="_blank">🔗 EMIS</a></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Proyectos UPME activos</div>
+        <div class="kpi-value">10</div>
+        <div class="kpi-sub">En ejecución o adjudicados</div>
+        <div class="kpi-src"><a class="src-tag" href="https://www.enlaza.red/revista-inergia/proyectos" target="_blank">🔗 Proyectos Enlaza</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 4. INFRAESTRUCTURA ═══ -->
+  <div class="section" id="s4">
+    <div class="section-title">4. Infraestructura operativa</div>
+
+    <!-- Sub-tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('tab-lineas',this)">Redes de transmisión</button>
+      <button class="tab-btn" onclick="showTab('tab-subestaciones',this)">Subestaciones</button>
+    </div>
+    <div class="tab-wrap">
+      <div id="tab-lineas" class="tab-panel active">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th>Valor</th><th>Notas</th><th>Fuente</th></tr></thead>
+            <tbody>
+              <tr><td>Km transferidos al inicio (2022)</td><td>1.891 km</td><td>Activos recibidos de GEB al constituirse</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/geb-creo-enlaza-su-nueva-filial-para-manejar-la-transmision-de-energia-electrica" target="_blank">🔗 GEB</a></td></tr>
+              <tr><td>Km en operación (2024)</td><td>2.592 km</td><td>Sistema de Transmisión Nacional</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+              <tr><td>Km en construcción</td><td>1.661 km</td><td>Proyectos UPME en ejecución</td><td><a class="src-tag" href="https://www.pulzo.com/economia/enlaza-se-adjudica-el-proyecto-upme-04-2024-compensadores-sincronos-para-red-electrica-en-colombia-PP5134442A" target="_blank">🔗 Pulzo</a></td></tr>
+              <tr><td>Total red proyectada</td><td>4.253 km</td><td>Al completar todos los proyectos en curso</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+              <tr><td>Tecnología de inspección</td><td>Drones</td><td>Monitoreo preventivo de vegetación y fallas</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2024/enlaza-avanza-en-el-mantenimiento-de-la-infraestructura-de-transmision-de-energia-electrica-para-prevenir-riesgos" target="_blank">🔗 GEB 2024</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div id="tab-subestaciones" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Región</th><th>Subestación</th><th>Fuente</th></tr></thead>
+            <tbody>
+              <tr><td>Norte</td><td>Cartagena</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+              <tr><td>Norte</td><td>Ocaña</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+              <tr><td>Norte</td><td>Bolívar</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+              <tr><td>Centro</td><td>El Paraíso</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+              <tr><td>Centro</td><td>San Mateo</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+              <tr><td>Centro</td><td>Guavio</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+              <tr><td>Centro</td><td>Tunal</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+              <tr><td>Suroccidente</td><td>Alférez 230 kV</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+              <tr><td colspan="3" style="color:var(--muted);font-style:italic;font-size:12px">Total reportado: 17 subestaciones operativas. Las 8 listadas son las identificadas nominalmente en fuentes públicas; las restantes no fueron nombradas individualmente en las fuentes consultadas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 5. PROYECTOS — CON FILTROS ═══ -->
+  <div class="section" id="s5">
+    <div class="section-title">5. Portafolio de proyectos UPME</div>
+
+    <div class="filter-bar">
+      <label>Estado:</label>
+      <select class="filter-select" id="f-estado" onchange="filterProjects()">
+        <option value="">Todos</option>
+        <option value="En ejecución">En ejecución</option>
+        <option value="Adjudicado">Adjudicado</option>
+        <option value="En desarrollo">En desarrollo</option>
+      </select>
+      <label>Tensión:</label>
+      <select class="filter-select" id="f-tension" onchange="filterProjects()">
+        <option value="">Todas</option>
+        <option value="500 kV">500 kV</option>
+        <option value="230 kV">230 kV</option>
+        <option value="220 kV">220 kV</option>
+        <option value="110 kV">110 kV</option>
+      </select>
+      <label>Región:</label>
+      <select class="filter-select" id="f-region" onchange="filterProjects()">
+        <option value="">Todas</option>
+        <option value="Caribe">Costa Caribe / Norte</option>
+        <option value="Andina">Zona Andina</option>
+        <option value="Suroccidente">Suroccidente</option>
+        <option value="Centro">Centro</option>
+      </select>
+      <button class="filter-reset" onclick="resetFilters()">↺ Limpiar filtros</button>
+      <span class="filter-count" id="proj-count"></span>
+    </div>
+
+    <div class="card" style="padding:0">
+      <div class="table-wrap">
+        <table id="proyectos-table">
+          <thead>
+            <tr>
+              <th>Proyecto / UPME</th>
+              <th>Tensión</th>
+              <th>Departamentos</th>
+              <th>Longitud</th>
+              <th>Avance / Estado</th>
+              <th>Entrada en op.</th>
+              <th>Fuente</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-estado="En ejecución" data-tension="500 kV" data-region="Caribe">
+              <td><strong>Colectora</strong><br><span style="font-size:11px;color:var(--muted)">UPME 06-2017</span></td>
+              <td><span class="badge badge-red">500 kV</span></td>
+              <td>La Guajira, Cesar</td>
+              <td>475 km (247 + 228)</td>
+              <td><span class="badge badge-orange">81% ejecutado</span></td>
+              <td>—</td>
+              <td><a class="src-tag" href="https://www.enlaza.red/revista-inergia/proyectos" target="_blank">🔗 Enlaza Proyectos</a></td>
+            </tr>
+            <tr data-estado="En ejecución" data-tension="500 kV" data-region="Suroccidente">
+              <td><strong>Refuerzo Suroccidental</strong><br><span style="font-size:11px;color:var(--muted)">UPME 04-2014</span></td>
+              <td><span class="badge badge-red">500 kV</span></td>
+              <td>Antioquia, Caldas, Risaralda, Valle</td>
+              <td>428 km / 36 municipios</td>
+              <td><span class="badge badge-orange">En construcción (1er tramo entregado)</span></td>
+              <td>—</td>
+              <td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2024/enlaza-del-grupo-energia-bogota-entrega-al-pais-el-primer-tramo-de-la-linea-de-transmision-de-energia-electrica-refuerzo-suroccidental" target="_blank">🔗 GEB 2024</a></td>
+            </tr>
+            <tr data-estado="En ejecución" data-tension="220 kV" data-region="Caribe">
+              <td><strong>Bonda – Río Córdoba</strong><br><span style="font-size:11px;color:var(--muted)">UPME 10-2019</span></td>
+              <td><span class="badge badge-blue">220 kV</span></td>
+              <td>Magdalena</td>
+              <td>33 km completados</td>
+              <td><span class="badge badge-orange">76% ejecutado</span></td>
+              <td>—</td>
+              <td><a class="src-tag" href="https://www.enlaza.red/revista-inergia/proyectos" target="_blank">🔗 Enlaza Proyectos</a></td>
+            </tr>
+            <tr data-estado="En desarrollo" data-tension="500 kV" data-region="Andina">
+              <td><strong>Sogamoso</strong><br><span style="font-size:11px;color:var(--muted)">UPME 01-2013</span></td>
+              <td><span class="badge badge-red">500 kV</span></td>
+              <td>Boyacá, Santander, Cundinamarca</td>
+              <td>No especificado</td>
+              <td><span class="badge badge-blue">Autorizado construcción</span></td>
+              <td>—</td>
+              <td><a class="src-tag" href="https://www.enlaza.red/revista-inergia/proyectos" target="_blank">🔗 Enlaza Proyectos</a></td>
+            </tr>
+            <tr data-estado="En desarrollo" data-tension="230 kV" data-region="Andina">
+              <td><strong>Chivor II-Norte</strong><br><span style="font-size:11px;color:var(--muted)">UPME 03-2010</span></td>
+              <td><span class="badge badge-green">230 kV</span></td>
+              <td>Cundinamarca, Boyacá</td>
+              <td>No especificado</td>
+              <td><span class="badge badge-blue">En desarrollo</span></td>
+              <td>—</td>
+              <td><a class="src-tag" href="https://www.enlaza.red/revista-inergia/proyectos" target="_blank">🔗 Enlaza Proyectos</a></td>
+            </tr>
+            <tr data-estado="En desarrollo" data-tension="110 kV" data-region="Caribe">
+              <td><strong>La Loma</strong><br><span style="font-size:11px;color:var(--muted)">STR 13-2015</span></td>
+              <td><span class="badge badge-gray">110 kV</span></td>
+              <td>Cesar</td>
+              <td>No especificado</td>
+              <td><span class="badge badge-blue">En desarrollo</span></td>
+              <td>—</td>
+              <td><a class="src-tag" href="https://www.enlaza.red/revista-inergia/proyectos" target="_blank">🔗 Enlaza Proyectos</a></td>
+            </tr>
+            <tr data-estado="Adjudicado" data-tension="230 kV" data-region="Andina">
+              <td><strong>Subestación Huila</strong><br><span style="font-size:11px;color:var(--muted)">UPME 01-2022</span></td>
+              <td><span class="badge badge-green">230 kV</span></td>
+              <td>Huila, Tolima</td>
+              <td>— (subestación)</td>
+              <td><span class="badge badge-purple">Adjudicado nov. 2023</span></td>
+              <td>—</td>
+              <td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/enlaza-filial-de-transmision-del-geb-cumple-su-primer-ano-de-actividades-con-el-21-del-mercado-nacional" target="_blank">🔗 GEB Comunicado</a></td>
+            </tr>
+            <tr data-estado="Adjudicado" data-tension="230 kV" data-region="Andina">
+              <td><strong>Subestación Sopó 230 kV</strong><br><span style="font-size:11px;color:var(--muted)">UPME 01-2024</span></td>
+              <td><span class="badge badge-green">230 kV</span></td>
+              <td>Cundinamarca (Sopó, Guasca, La Calera)</td>
+              <td>— (subestación + líneas)</td>
+              <td><span class="badge badge-purple">Adjudicado 24 nov. 2025</span></td>
+              <td>31 dic. 2029</td>
+              <td><a class="src-tag" href="https://www.enlaza.red/sala-de-prensa/2025/upme-adjudica-refuerzo-de-red-del-sistema-de-transmision-nacional-para-cundinamarca-a-grupo-energia-bogota" target="_blank">🔗 Enlaza Sala Prensa</a></td>
+            </tr>
+            <tr data-estado="Adjudicado" data-tension="110 kV" data-region="Caribe">
+              <td><strong>Compensadores Síncronos I ⭐</strong><br><span style="font-size:11px;color:var(--muted)">UPME 03-2024</span></td>
+              <td><span class="badge badge-gray">110 kV</span></td>
+              <td>Magdalena, Atlántico</td>
+              <td>— (Maicao 110 kV, Santa Marta 110 kV)</td>
+              <td><span class="badge badge-purple">Adjudicado 2026 — 1.º en Colombia</span></td>
+              <td>31 dic. 2028</td>
+              <td><a class="src-tag" href="https://www.enlaza.red/sala-de-prensa/2026/upme-adjudica-a-enlaza-los-primeros-compensadores-sincronos-en-colombia" target="_blank">🔗 Enlaza Sala Prensa</a></td>
+            </tr>
+            <tr data-estado="Adjudicado" data-tension="" data-region="Caribe">
+              <td><strong>Compensadores Síncronos II ⭐</strong><br><span style="font-size:11px;color:var(--muted)">UPME 04-2024</span></td>
+              <td><span class="badge badge-gray">—</span></td>
+              <td>Magdalena, Cesar</td>
+              <td>— (El Banco, Guatapurí, La Jagua)</td>
+              <td><span class="badge badge-purple">Adjudicado abr. 2026</span></td>
+              <td>31 dic. 2028</td>
+              <td><a class="src-tag" href="https://www.pulzo.com/economia/enlaza-se-adjudica-el-proyecto-upme-04-2024-compensadores-sincronos-para-red-electrica-en-colombia-PP5134442A" target="_blank">🔗 Pulzo</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="alert" style="margin-top:10px">
+      <span class="alert-icon">⭐</span>
+      <span><strong>Hito tecnológico:</strong> Los proyectos UPME 03-2024 y UPME 04-2024 hacen de Enlaza el primer operador en instalar Compensadores Síncronos en Colombia, convirtiendo al país en el <strong>3.º en Latinoamérica</strong> en usar esta tecnología (después de Brasil y Chile). Fuente: <a href="https://www.enlaza.red/sala-de-prensa/2026/upme-adjudica-a-enlaza-los-primeros-compensadores-sincronos-en-colombia" target="_blank" style="color:var(--accent)">Enlaza Sala de Prensa 2026</a></span>
+    </div>
+  </div>
+
+  <!-- ═══ 6. FINANCIERO ═══ -->
+  <div class="section" id="s6">
+    <div class="section-title">6. Desempeño financiero</div>
+
+    <div class="alert" style="margin-bottom:14px">
+      <span class="alert-icon">ℹ️</span>
+      <span>Enlaza no publica estados financieros auditados independientes de acceso público. Las cifras a continuación provienen de (a) reportes consolidados GEB —segmento transmisión— y (b) directorios comerciales que referencian datos de cámara de comercio.</span>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('tab-geb2024',this)">Resultados GEB 2024</button>
+      <button class="tab-btn" onclick="showTab('tab-geb-q3',this)">Q1–Q3 2024</button>
+      <button class="tab-btn" onclick="showTab('tab-enlaza-fin',this)">Enlaza — datos registrales</button>
+    </div>
+    <div class="tab-wrap">
+
+      <div id="tab-geb2024" class="tab-panel active">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador GEB (Consolidado 2024)</th><th>Valor</th><th>Fuente</th></tr></thead>
+            <tbody>
+              <tr><td>Ingresos consolidados</td><td><strong>$8,0 billones COP</strong></td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">🔗 GEB Resultados 2024</a></td></tr>
+              <tr><td>EBITDA ajustado</td><td><strong>$5,1 billones COP</strong></td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">🔗 GEB Resultados 2024</a></td></tr>
+              <tr><td>Utilidad neta controlada</td><td><strong>$2,5 billones COP</strong></td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">🔗 GEB Resultados 2024</a></td></tr>
+              <tr><td>Inversiones totales GEB 2024</td><td><strong>$2,0 billones COP</strong></td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">🔗 GEB Resultados 2024</a></td></tr>
+              <tr><td>Dividendos distribuidos</td><td><strong>$2,3 billones COP</strong> (>14.000 accionistas)</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">🔗 GEB Resultados 2024</a></td></tr>
+              <tr><td>Crecimiento segmento transmisión (año completo 2024)</td><td>+10,3% interanual</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">🔗 GEB Resultados 2024</a></td></tr>
+              <tr><td>% inversión 2025 destinado a transmisión</td><td>50% del presupuesto (~$1,05 billones COP)</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">🔗 GEB Resultados 2024</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-geb-q3" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador GEB (Q1–Q3 2024)</th><th>Valor</th><th>Fuente</th></tr></thead>
+            <tbody>
+              <tr><td>Ingreso operativo acumulado (9 meses)</td><td>$2,02 billones COP (+8,1% a/a)</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2024/geb-alcanza-resultados-financieros-solidos-y-refuerza-inversion-social" target="_blank">🔗 GEB Q3 2024</a></td></tr>
+              <tr><td>Utilidad neta (9 meses)</td><td>$848,6 mil millones COP (+5,4% a/a)</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2024/geb-alcanza-resultados-financieros-solidos-y-refuerza-inversion-social" target="_blank">🔗 GEB Q3 2024</a></td></tr>
+              <tr><td>EBITDA ajustado (9 meses)</td><td>$1,2 billones COP (+33,4%)</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2024/geb-alcanza-resultados-financieros-solidos-y-refuerza-inversion-social" target="_blank">🔗 GEB Q3 2024</a></td></tr>
+              <tr><td>Crecimiento seg. transmisión (9 meses)</td><td>+14,3% (nuevos proyectos Colombia + Modesto Méndez Guatemala)</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2024/geb-alcanza-resultados-financieros-solidos-y-refuerza-inversion-social" target="_blank">🔗 GEB Q3 2024</a></td></tr>
+              <tr><td>Inversiones YTD (9 meses)</td><td>~$1,3 billones COP (transmisión Colombia + gas Perú)</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2024/geb-alcanza-resultados-financieros-solidos-y-refuerza-inversion-social" target="_blank">🔗 GEB Q3 2024</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-enlaza-fin" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador Enlaza</th><th>Valor</th><th>Fuente</th></tr></thead>
+            <tbody>
+              <tr><td>Patrimonio neto (registral)</td><td>$3.944.301.055 COP</td><td><a class="src-tag" href="https://www.informacolombia.com/directorio-empresas/informacion-empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 InformaColombia</a></td></tr>
+              <tr><td>Rango de ingresos 2024</td><td>&gt; $100.000.000.000 COP</td><td><a class="src-tag" href="https://www.informacolombia.com/directorio-empresas/informacion-empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">🔗 InformaColombia</a></td></tr>
+              <tr><td>Crecimiento ingresos netos 2024</td><td>+233,4%</td><td><a class="src-tag" href="https://www.emis.com/php/company-profile/CO/Enlaza_Grupo_Energia_Bogota_Sas_Esp_es_14174916.html" target="_blank">🔗 EMIS</a></td></tr>
+              <tr><td>Crecimiento activos totales 2024</td><td>+129,72%</td><td><a class="src-tag" href="https://www.emis.com/php/company-profile/CO/Enlaza_Grupo_Energia_Bogota_Sas_Esp_es_14174916.html" target="_blank">🔗 EMIS</a></td></tr>
+              <tr><td>Ingreso anual ofertado (proyecto Sopó)</td><td>USD $1,67 millones / año</td><td><a class="src-tag" href="https://www.enlaza.red/sala-de-prensa/2025/upme-adjudica-refuerzo-de-red-del-sistema-de-transmision-nacional-para-cundinamarca-a-grupo-energia-bogota" target="_blank">🔗 Enlaza Sala Prensa</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 7. POSICIONAMIENTO ═══ -->
+  <div class="section" id="s7">
+    <div class="section-title">7. Posicionamiento de mercado</div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Indicador</th><th>Dato</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td>Participación STN (ingresos)</td><td><strong>21%</strong> del ingreso total del Sistema de Transmisión Nacional</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/enlaza-filial-de-transmision-del-geb-cumple-su-primer-ano-de-actividades-con-el-21-del-mercado-nacional" target="_blank">🔗 GEB Comunicado</a></td></tr>
+            <tr><td>Posición en el sector</td><td><strong>2.º operador de transmisión más grande de Colombia</strong></td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">🔗 GEB Resultados 2024</a></td></tr>
+            <tr><td>Presencia geográfica actual</td><td>68 municipios (activo)</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+            <tr><td>Presencia geográfica proyectada</td><td>181 municipios</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+            <tr><td>Consultas previas (1er año)</td><td>235 procesos de consulta previa</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/enlaza-filial-de-transmision-del-geb-cumple-su-primer-ano-de-actividades-con-el-21-del-mercado-nacional" target="_blank">🔗 GEB Comunicado</a></td></tr>
+            <tr><td>Proyecto Colectora — impacto</td><td>1.050 MW de energía limpia ≈ 10% de la demanda nacional</td><td><a class="src-tag" href="https://www.larepublica.co/empresas/primer-ano-de-enlaza-filial-del-grupo-energia-bogota-3737861" target="_blank">🔗 La República</a></td></tr>
+            <tr><td>Capacidad instalada Colectora (%)</td><td>6% de la capacidad instalada nacional; 9,6% de la demanda máxima al arranque</td><td><a class="src-tag" href="https://www.enlaza.red/revista-inergia/proyectos" target="_blank">🔗 Enlaza Proyectos</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 8. SOSTENIBILIDAD ═══ -->
+  <div class="section" id="s8">
+    <div class="section-title">8. Sostenibilidad y Responsabilidad Social Empresarial</div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Indicadores ambientales</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador</th><th>Dato</th><th>Fuente</th></tr></thead>
+            <tbody>
+              <tr><td>Certificación ambiental</td><td>Carbon Neutral (ICONTEC)</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/enlaza-filial-de-transmision-del-geb-cumple-su-primer-ano-de-actividades-con-el-21-del-mercado-nacional" target="_blank">🔗 GEB Comunicado</a></td></tr>
+              <tr><td>Cámaras trampa</td><td>100 instaladas (monitoreo biodiversidad)</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/enlaza-filial-de-transmision-del-geb-cumple-su-primer-ano-de-actividades-con-el-21-del-mercado-nacional" target="_blank">🔗 GEB Comunicado</a></td></tr>
+              <tr><td>Especie bandera</td><td>Tigrillo lanudo</td><td><a class="src-tag" href="https://www.enlaza.red/" target="_blank">🔗 Enlaza.red</a></td></tr>
+              <tr><td>Inversión ambiental</td><td>$45 mil millones COP</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">🔗 GEB Resultados 2024</a></td></tr>
+              <tr><td>Epífitas rescatadas (Bonda-Río Córdoba)</td><td>400 epífitas</td><td><a class="src-tag" href="https://www.enlaza.red/revista-inergia/proyectos" target="_blank">🔗 Enlaza Proyectos</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Indicadores sociales</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador</th><th>Dato</th><th>Fuente</th></tr></thead>
+            <tbody>
+              <tr><td>Iniciativas sociales completadas</td><td>77</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/enlaza-filial-de-transmision-del-geb-cumple-su-primer-ano-de-actividades-con-el-21-del-mercado-nacional" target="_blank">🔗 GEB Comunicado</a></td></tr>
+              <tr><td>Iniciativas en ejecución</td><td>96</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/enlaza-filial-de-transmision-del-geb-cumple-su-primer-ano-de-actividades-con-el-21-del-mercado-nacional" target="_blank">🔗 GEB Comunicado</a></td></tr>
+              <tr><td>Inversión social 2023–2024</td><td>$37 mil millones COP</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2022/enlaza-filial-de-transmision-del-geb-cumple-su-primer-ano-de-actividades-con-el-21-del-mercado-nacional" target="_blank">🔗 GEB Comunicado</a></td></tr>
+              <tr><td>Inv. social Colectora (La Guajira)</td><td>$15 mil millones COP / 350+ proyectos</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">🔗 GEB Resultados 2024</a></td></tr>
+              <tr><td>Obras por Impuestos</td><td>$100 mil millones COP</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">🔗 GEB Resultados 2024</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:0">
+      <div class="card-title">Programa Linieras Enlaza — Equidad de género (2024)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dato</th><th>Valor</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td>Lanzamiento del programa</td><td>30 de enero de 2024</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/en/media/comunicados-2024/con-programa-de-formacion-linieras-enlaza-grupo-energia-bogota-anuncia-firma-de-pacto-por-la-equidad" target="_blank">🔗 GEB 2024</a></td></tr>
+            <tr><td>Primera cohorte</td><td>30 mujeres certificadas</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/en/media/comunicados-2024/con-programa-de-formacion-linieras-enlaza-grupo-energia-bogota-anuncia-firma-de-pacto-por-la-equidad" target="_blank">🔗 GEB 2024</a></td></tr>
+            <tr><td>Duración del programa</td><td>12 meses: 900 h teóricas + 900 h prácticas</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/en/media/comunicados-2024/con-programa-de-formacion-linieras-enlaza-grupo-energia-bogota-anuncia-firma-de-pacto-por-la-equidad" target="_blank">🔗 GEB 2024</a></td></tr>
+            <tr><td>Mujeres en el oficio al inicio</td><td>0 (sector históricamente masculinizado)</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/en/media/comunicados-2024/con-programa-de-formacion-linieras-enlaza-grupo-energia-bogota-anuncia-firma-de-pacto-por-la-equidad" target="_blank">🔗 GEB 2024</a></td></tr>
+            <tr><td>Demanda estimada del sector</td><td>1.738 técnicas linieras</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/en/media/comunicados-2024/con-programa-de-formacion-linieras-enlaza-grupo-energia-bogota-anuncia-firma-de-pacto-por-la-equidad" target="_blank">🔗 GEB 2024</a></td></tr>
+            <tr><td>Aliado educativo</td><td>Corporación Tener Futuro</td><td><a class="src-tag" href="https://www.grupoenergiabogota.com/en/media/comunicados-2024/con-programa-de-formacion-linieras-enlaza-grupo-energia-bogota-anuncia-firma-de-pacto-por-la-equidad" target="_blank">🔗 GEB 2024</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 9. REGULATORIO ═══ -->
+  <div class="section" id="s9">
+    <div class="section-title">9. Marco regulatorio y SUI</div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspecto</th><th>Detalle</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td>Ente regulador técnico</td><td>CREG — Comisión de Regulación de Energía y Gas</td><td><a class="src-tag" href="https://gestornormativo.creg.gov.co/gestor/entorno/enlaza_grupo_energia_bogota_sas_esp.html" target="_blank">🔗 CREG Alejandría</a></td></tr>
+            <tr><td>Ente de vigilancia</td><td>Superintendencia de Servicios Públicos Domiciliarios (Superservicios)</td><td><a class="src-tag" href="https://sui.superservicios.gov.co/" target="_blank">🔗 SUI Superservicios</a></td></tr>
+            <tr><td>Sistema de información</td><td>SUI — Sistema Único de Información de Servicios Públicos</td><td><a class="src-tag" href="https://sui.superservicios.gov.co/" target="_blank">🔗 SUI Superservicios</a></td></tr>
+            <tr><td>Resolución de remuneración</td><td>CREG <strong>Resolución 501_20 de 2023</strong> — aprueba base de activos y parámetros de remuneración en el STN</td><td><a class="src-tag" href="https://gestornormativo.creg.gov.co/gestor/entorno/enlaza_grupo_energia_bogota_sas_esp.html" target="_blank">🔗 CREG Alejandría</a></td></tr>
+            <tr><td>Modelo de remuneración</td><td>Cargos regulados de transmisión (ingreso por activos en el STN)</td><td><a class="src-tag" href="https://gestornormativo.creg.gov.co/gestor/entorno/enlaza_grupo_energia_bogota_sas_esp.html" target="_blank">🔗 CREG Alejandría</a></td></tr>
+            <tr><td>Ente adjudicador de proyectos</td><td>UPME — Unidad de Planeación Minero Energética</td><td><a class="src-tag" href="https://www.upme.gov.co/simec/planeacion-energetica/plan-de-expansion-de-transmision/" target="_blank">🔗 UPME</a></td></tr>
+            <tr><td>Reportes al SUI (sector energía)</td><td>Obligatorios; incluye formatos técnicos, comerciales y de calidad (Format TC2, Format 8)</td><td><a class="src-tag" href="https://sui.superservicios.gov.co/Reportes-del-sector/Energia/Reportes-tecnico-operativos/Informacion-del-Formato-8" target="_blank">🔗 SUI Formato 8</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 10. LIMITACIONES ═══ -->
+  <div class="section" id="s10">
+    <div class="section-title">10. Limitaciones del reporte</div>
+    <div class="alert">
+      <span class="alert-icon">⚠️</span>
+      <div>
+        <strong>Información no disponible en fuentes públicas consultadas:</strong>
+        <ul style="margin-top:8px;margin-left:16px;font-size:12px;line-height:1.9">
+          <li>Estados financieros auditados independientes de Enlaza (solo disponibles consolidados GEB o datos de directorios comerciales).</li>
+          <li>Indicadores de calidad del STN desagregados por operador (disponibilidad de activos, índices de interrupciones): se reportan al SUI pero no son de acceso abierto para transmisión.</li>
+          <li>Cargos de transmisión específicos (USD/MVA-año) más allá de la referencia a la CREG 501_20/2023.</li>
+          <li>Capital social suscrito y pagado de la sociedad.</li>
+          <li>Nombre del representante legal actualmente inscrito en Cámara de Comercio (se referencia a Fredy Zuleta como Gerente en comunicados 2022–2024; no confirmado estado actual).</li>
+          <li>Distribución detallada del personal por área o región.</li>
+        </ul>
+        <p style="margin-top:8px;font-size:12px">Ninguno de los datos anteriores fue estimado ni inferido. Esta sección existe para garantizar transparencia sobre los límites de la información recopilada.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 11. FUENTES ═══ -->
+  <div class="section" id="s11">
+    <div class="section-title">11. Fuentes oficiales consultadas</div>
+    <div class="card">
+      <div class="source-list">
+        <div class="source-item"><div class="source-num">1</div><div><strong>SUI — Portal Superintendencia de Servicios Públicos</strong><br><a href="https://sui.superservicios.gov.co/" target="_blank">https://sui.superservicios.gov.co/</a></div></div>
+        <div class="source-item"><div class="source-num">2</div><div><strong>Enlaza Grupo Energía Bogotá — Sitio Oficial</strong><br><a href="https://www.enlaza.red/" target="_blank">https://www.enlaza.red/</a></div></div>
+        <div class="source-item"><div class="source-num">3</div><div><strong>GEB — Comunicado creación de Enlaza (ene. 2023)</strong><br><a href="https://www.grupoenergiabogota.com/medios/comunicados-2022/geb-creo-enlaza-su-nueva-filial-para-manejar-la-transmision-de-energia-electrica" target="_blank">grupoenergiabogota.com — Creación Enlaza</a></div></div>
+        <div class="source-item"><div class="source-num">4</div><div><strong>GEB — Primer año Enlaza / 21% STN (oct. 2023)</strong><br><a href="https://www.grupoenergiabogota.com/medios/comunicados-2022/enlaza-filial-de-transmision-del-geb-cumple-su-primer-ano-de-actividades-con-el-21-del-mercado-nacional" target="_blank">grupoenergiabogota.com — Primer año</a></div></div>
+        <div class="source-item"><div class="source-num">5</div><div><strong>GEB — Resultados financieros consolidados 2024 (feb. 2025)</strong><br><a href="https://www.grupoenergiabogota.com/medios/comunicados-2025/geb-cerro-2024-con-ingresos-de-8-billones-un-ebitda-ajustado-de-5-1-billones-y-reconocimiento-global-en-sostenibilidad" target="_blank">grupoenergiabogota.com — Resultados 2024</a></div></div>
+        <div class="source-item"><div class="source-num">6</div><div><strong>GEB — Resultados Q1-Q3 2024</strong><br><a href="https://www.grupoenergiabogota.com/medios/comunicados-2024/geb-alcanza-resultados-financieros-solidos-y-refuerza-inversion-social" target="_blank">grupoenergiabogota.com — Q3 2024</a></div></div>
+        <div class="source-item"><div class="source-num">7</div><div><strong>GEB — Mantenimiento preventivo Enlaza 2024</strong><br><a href="https://www.grupoenergiabogota.com/medios/comunicados-2024/enlaza-avanza-en-el-mantenimiento-de-la-infraestructura-de-transmision-de-energia-electrica-para-prevenir-riesgos" target="_blank">grupoenergiabogota.com — Mantenimiento 2024</a></div></div>
+        <div class="source-item"><div class="source-num">8</div><div><strong>GEB — Programa Linieras Enlaza (ene. 2024)</strong><br><a href="https://www.grupoenergiabogota.com/en/media/comunicados-2024/con-programa-de-formacion-linieras-enlaza-grupo-energia-bogota-anuncia-firma-de-pacto-por-la-equidad" target="_blank">grupoenergiabogota.com — Linieras</a></div></div>
+        <div class="source-item"><div class="source-num">9</div><div><strong>GEB — Entrega primer tramo Refuerzo Suroccidental</strong><br><a href="https://www.grupoenergiabogota.com/medios/comunicados-2024/enlaza-del-grupo-energia-bogota-entrega-al-pais-el-primer-tramo-de-la-linea-de-transmision-de-energia-electrica-refuerzo-suroccidental" target="_blank">grupoenergiabogota.com — Refuerzo Suroccidental</a></div></div>
+        <div class="source-item"><div class="source-num">10</div><div><strong>CREG — Gestor Normativo Alejandría (Resolución 501_20/2023)</strong><br><a href="https://gestornormativo.creg.gov.co/gestor/entorno/enlaza_grupo_energia_bogota_sas_esp.html" target="_blank">gestornormativo.creg.gov.co — Enlaza</a></div></div>
+        <div class="source-item"><div class="source-num">11</div><div><strong>Enlaza — Proyectos UPME (Sala de proyectos)</strong><br><a href="https://www.enlaza.red/revista-inergia/proyectos" target="_blank">enlaza.red — Proyectos</a></div></div>
+        <div class="source-item"><div class="source-num">12</div><div><strong>Enlaza — Adjudicación Sopó 230 kV (nov. 2025)</strong><br><a href="https://www.enlaza.red/sala-de-prensa/2025/upme-adjudica-refuerzo-de-red-del-sistema-de-transmision-nacional-para-cundinamarca-a-grupo-energia-bogota" target="_blank">enlaza.red — Sopó 2025</a></div></div>
+        <div class="source-item"><div class="source-num">13</div><div><strong>Enlaza — Compensadores Síncronos I (UPME 03-2024, 2026)</strong><br><a href="https://www.enlaza.red/sala-de-prensa/2026/upme-adjudica-a-enlaza-los-primeros-compensadores-sincronos-en-colombia" target="_blank">enlaza.red — Comp. Síncronos 2026</a></div></div>
+        <div class="source-item"><div class="source-num">14</div><div><strong>Pulzo — Compensadores Síncronos II (UPME 04-2024)</strong><br><a href="https://www.pulzo.com/economia/enlaza-se-adjudica-el-proyecto-upme-04-2024-compensadores-sincronos-para-red-electrica-en-colombia-PP5134442A" target="_blank">pulzo.com — UPME 04-2024</a></div></div>
+        <div class="source-item"><div class="source-num">15</div><div><strong>La República — Primer año Enlaza</strong><br><a href="https://www.larepublica.co/empresas/primer-ano-de-enlaza-filial-del-grupo-energia-bogota-3737861" target="_blank">larepublica.co — Primer año</a></div></div>
+        <div class="source-item"><div class="source-num">16</div><div><strong>Edirectorio.net — Datos de Cámara de Comercio</strong><br><a href="https://edirectorio.net/empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">edirectorio.net — Enlaza</a></div></div>
+        <div class="source-item"><div class="source-num">17</div><div><strong>InformaColombia — Directorio empresas</strong><br><a href="https://www.informacolombia.com/directorio-empresas/informacion-empresa/enlaza-grupo-energia-bogota-sas-esp" target="_blank">informacolombia.com — Enlaza</a></div></div>
+        <div class="source-item"><div class="source-num">18</div><div><strong>DataCrédito Empresas — Directorio</strong><br><a href="https://www.datacreditoempresas.com.co/directorio/enlaza-grupo-energa-bogota-sas-esp.html" target="_blank">datacreditoempresas.com.co — Enlaza</a></div></div>
+        <div class="source-item"><div class="source-num">19</div><div><strong>EMIS — Perfil financiero</strong><br><a href="https://www.emis.com/php/company-profile/CO/Enlaza_Grupo_Energia_Bogota_Sas_Esp_es_14174916.html" target="_blank">emis.com — Enlaza</a></div></div>
+        <div class="source-item"><div class="source-num">20</div><div><strong>LinkedIn — Perfil corporativo Enlaza GEB</strong><br><a href="https://co.linkedin.com/company/enlaza-geb" target="_blank">linkedin.com — Enlaza GEB</a></div></div>
+        <div class="source-item"><div class="source-num">21</div><div><strong>SUI — Formato 8 calidad energía</strong><br><a href="https://sui.superservicios.gov.co/Reportes-del-sector/Energia/Reportes-tecnico-operativos/Informacion-del-Formato-8" target="_blank">sui.superservicios.gov.co — Formato 8</a></div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  Reporte elaborado exclusivamente con datos públicos verificados. No contiene estimaciones ni datos inferidos.<br>
+  Fuente principal: Sistema Único de Información (SUI) — Superintendencia de Servicios Públicos Domiciliarios de Colombia<br>
+  <strong>Fecha de elaboración:</strong> 4 de mayo de 2026
+</div>
+
+<script>
+  /* ─── TABS ─── */
+  function showTab(id, btn) {
+    const wrap = btn.closest('.tab-bar').nextElementSibling;
+    wrap.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.closest('.tab-bar').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  /* ─── PROJECT FILTERS ─── */
+  function filterProjects() {
+    const estado   = document.getElementById('f-estado').value;
+    const tension  = document.getElementById('f-tension').value;
+    const region   = document.getElementById('f-region').value;
+    const rows     = document.querySelectorAll('#proyectos-table tbody tr');
+    let visible = 0;
+    rows.forEach(row => {
+      const rEstado  = row.dataset.estado  || '';
+      const rTension = row.dataset.tension || '';
+      const rRegion  = row.dataset.region  || '';
+      const match =
+        (!estado  || rEstado.includes(estado))  &&
+        (!tension || rTension.includes(tension)) &&
+        (!region  || rRegion.includes(region));
+      row.classList.toggle('row-hidden', !match);
+      if (match) visible++;
+    });
+    document.getElementById('proj-count').textContent =
+      visible + ' proyecto' + (visible !== 1 ? 's' : '') + ' mostrado' + (visible !== 1 ? 's' : '');
+  }
+
+  function resetFilters() {
+    document.getElementById('f-estado').value  = '';
+    document.getElementById('f-tension').value = '';
+    document.getElementById('f-region').value  = '';
+    filterProjects();
+  }
+
+  /* init count */
+  window.addEventListener('DOMContentLoaded', () => { filterProjects(); });
+</script>
+</body>
+</html>
